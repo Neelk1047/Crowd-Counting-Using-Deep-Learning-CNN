@@ -1,0 +1,28 @@
+2026-02-03 00:51:04,571 - INFO - Training logger initialized for experiment: test_experiment
+2026-02-03 00:51:04,571 - INFO - Log directory: test_logs\test_experiment_20260203_005104
+2026-02-03 00:51:04,571 - INFO - Configuration:
+2026-02-03 00:51:04,571 - INFO -   batch_size: 8
+2026-02-03 00:51:04,572 - INFO -   learning_rate: 0.001
+2026-02-03 00:51:04,572 - INFO - Model: CSRNet
+2026-02-03 00:51:04,572 - INFO -   Total parameters: 1,000,000
+2026-02-03 00:51:04,572 - INFO -   Trainable parameters: 500,000
+2026-02-03 00:51:04,572 - INFO - Dataset Info:
+2026-02-03 00:51:04,572 - INFO -   Training samples: 1,000
+2026-02-03 00:51:04,572 - INFO -   Validation samples: 200
+2026-02-03 00:51:04,572 - INFO - Starting epoch 1/10
+2026-02-03 00:51:04,573 - INFO -   Batch 1/100 (1.0%) - Loss: 1.234000
+2026-02-03 00:51:04,573 - INFO - Epoch 1 completed:
+2026-02-03 00:51:04,573 - INFO -   Train Loss: 0.123000
+2026-02-03 00:51:04,573 - INFO -   Val MAE: 5.6700
+2026-02-03 00:51:04,573 - INFO -   Val MSE: 8.9100
+2026-02-03 00:51:04,573 - INFO -   Val RMSE: 9.8700
+2026-02-03 00:51:04,574 - INFO -   Learning Rate: 0.001000
+2026-02-03 00:51:04,574 - INFO -   Epoch Time: 120.50s
+2026-02-03 00:51:06,014 - INFO - === PHASE CHANGE: Phase 2 ===
+2026-02-03 00:51:06,014 - INFO - Unfreezing frontend layers
+2026-02-03 00:51:06,014 - INFO - Best model saved: ./checkpoints/model.pth
+2026-02-03 00:51:06,014 - INFO - ==================================================
+2026-02-03 00:51:06,015 - INFO - Training completed!
+2026-02-03 00:51:06,015 - INFO - Best MAE: 4.5600
+2026-02-03 00:51:06,015 - INFO - Best MSE: 7.8900
+2026-02-03 00:51:06,015 - INFO - ==================================================

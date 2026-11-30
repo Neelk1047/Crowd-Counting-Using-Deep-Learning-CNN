@@ -1,0 +1,20 @@
+2026-02-03 00:48:54,096 - INFO - Training logger initialized for experiment: test_experiment
+2026-02-03 00:48:54,097 - INFO - Log directory: test_logs\test_experiment_20260203_004854
+2026-02-03 00:48:54,097 - INFO - Configuration:
+2026-02-03 00:48:54,097 - INFO -   batch_size: 8
+2026-02-03 00:48:54,097 - INFO -   learning_rate: 0.001
+2026-02-03 00:48:54,097 - INFO - Model: CSRNet
+2026-02-03 00:48:54,097 - INFO -   Total parameters: 1,000,000
+2026-02-03 00:48:54,098 - INFO -   Trainable parameters: 500,000
+2026-02-03 00:48:54,098 - INFO - Dataset Info:
+2026-02-03 00:48:54,098 - INFO -   Training samples: 1,000
+2026-02-03 00:48:54,098 - INFO -   Validation samples: 200
+2026-02-03 00:48:54,098 - INFO - Starting epoch 1/10
+2026-02-03 00:48:54,098 - INFO -   Batch 1/100 (1.0%) - Loss: 1.234000
+2026-02-03 00:48:54,098 - INFO - Epoch 1 completed:
+2026-02-03 00:48:54,098 - INFO -   Train Loss: 0.123000
+2026-02-03 00:48:54,098 - INFO -   Val MAE: 5.6700
+2026-02-03 00:48:54,099 - INFO -   Val MSE: 8.9100
+2026-02-03 00:48:54,099 - INFO -   Val RMSE: 9.8700
+2026-02-03 00:48:54,099 - INFO -   Learning Rate: 0.001000
+2026-02-03 00:48:54,099 - INFO -   Epoch Time: 120.50s

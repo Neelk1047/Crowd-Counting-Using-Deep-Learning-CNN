@@ -1,0 +1,2 @@
+epoch,train_loss,val_mae,val_mse,val_rmse,learning_rate,epoch_time
+1,0.123,5.67,8.91,9.87,0.001,120.5

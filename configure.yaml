@@ -1,0 +1,145 @@
+# config.yaml - Production training configuration
+experiment:
+  name: "csrnet_shanghaitech_a"
+  description: "CSRNet training on ShanghaiTech Part A"
+  output_dir: "./experiments"
+  log_dir: "./logs"
+  checkpoint_dir: "./checkpoints"
+
+model:
+  name: "CSRNet"
+  pretrained: true
+  backend_dilations: [2, 2, 2, 2]
+  backend_channels: 512
+  use_batchnorm: false
+  dropout_rate: 0.0
+  output_stride: 8
+
+data:
+  dataset: "ShanghaiTech"
+  part: "A"  # "A" or "B"
+  root_dir: "./data/shanghaitech"
+  
+  # Training parameters
+  patch_size: 256
+  stride: 128
+  use_stratified_sampling: true
+  empty_patch_prob: 0.1
+  sparse_patch_prob: 0.3
+  dense_patch_prob: 0.6
+  min_patch_density: 0.05
+  
+  # Validation parameters
+  val_patch_size: 512
+  val_stride: 512
+  
+  # Data loading
+  batch_size: 8
+  num_workers: 4
+  pin_memory: true
+  shuffle: true
+  
+  # Augmentation
+  use_geometry_adaptive: true
+  augmentation:
+    hflip: true
+    vflip: false
+    color_jitter: true
+    random_scale: true
+    random_rotate: true
+
+training:
+  # Device
+  device: "cuda"  # or "cpu"
+  seed: 42
+  deterministic: true
+  
+  # Training phases
+  phase1_epochs: 50
+  phase2_epochs: 50
+  phase1_description: "Train backend with frozen frontend"
+  phase2_description: "Fine-tune all layers"
+  
+  # Loss configuration
+  loss:
+    - type: "euclidean"
+      weight: 1.0
+      reduction: "mean"
+    - type: "count"
+      weight: 0.1
+      reduction: "mean"
+    - type: "ssim"
+      weight: 0.5
+      window_size: 11
+      sigma: 1.5
+  
+  # Optimizer
+  optimizer:
+    name: "Adam"
+    phase1_lr: 1e-4
+    phase2_lr: 1e-5
+    weight_decay: 1e-4
+    betas: [0.9, 0.999]
+    eps: 1e-8
+  
+  # Scheduler
+  scheduler:
+    name: "cosine"
+    warmup_epochs: 5
+    t_max: 50
+    eta_min: 1e-6
+    last_epoch: -1
+  
+  # Gradient handling
+  grad_clip: 1.0
+  grad_accumulation_steps: 1
+  
+  # Validation
+  val_frequency: 1  # Validate every N epochs
+  save_frequency: 5  # Save checkpoint every N epochs
+  
+  # Early stopping
+  early_stopping:
+    enabled: true
+    patience: 20
+    min_delta: 0.001
+  
+  # Mixed precision (if using GPU)
+  mixed_precision: false
+  amp_level: "O1"
+
+logging:
+  # Console logging
+  log_level: "INFO"
+  print_freq: 10  # Print every N batches
+  
+  # TensorBoard
+  use_tensorboard: true
+  tensorboard_log_freq: 10
+  
+  # Weights & Biases (optional)
+  use_wandb: false
+  wandb_project: "crowd-counting"
+  wandb_entity: null
+  
+  # Checkpoint saving
+  save_best: true
+  save_last: true
+  save_all_checkpoints: false
+  
+  # Visualization
+  save_sample_visualizations: true
+  max_visualization_samples: 5
+
+inference:
+  # For validation/inference
+  confidence_threshold: 0.01
+  density_normalization: true
+  
+  # Post-processing
+  use_morphological_ops: false
+  morphological_kernel_size: 3
+  
+  # Visualization
+  visualization_alpha: 0.6
+  colormap: "jet"

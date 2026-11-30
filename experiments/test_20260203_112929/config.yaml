@@ -1,0 +1,25 @@
+data:
+  batch_size: 4
+  part: A
+experiment:
+  name: test
+  output_dir: ./experiments
+logging:
+  print_freq: 1
+model:
+  pretrained: false
+training:
+  device: cpu
+  loss:
+  - type: euclidean
+    weight: 1.0
+  optimizer:
+    phase1_lr: 0.0001
+    phase2_lr: 1.0e-05
+  phase1_epochs: 2
+  phase2_epochs: 1
+  scheduler:
+    gamma: 0.1
+    step_size: 1
+    type: step
+  seed: 42

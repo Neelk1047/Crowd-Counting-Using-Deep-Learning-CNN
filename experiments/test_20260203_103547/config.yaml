@@ -1,0 +1,28 @@
+data:
+  batch_size: 4
+  max_train_samples: 20
+  max_val_samples: 5
+  num_workers: 0
+  part: A
+experiment:
+  name: test
+  output_dir: ./experiments
+logging:
+  print_freq: 1
+model:
+  pretrained: false
+training:
+  device: cpu
+  loss:
+  - type: euclidean
+    weight: 1.0
+  optimizer:
+    phase1_lr: 0.0001
+    phase2_lr: 1.0e-05
+  phase1_epochs: 3
+  phase2_epochs: 2
+  scheduler:
+    gamma: 0.1
+    step_size: 1
+    type: step
+  seed: 42

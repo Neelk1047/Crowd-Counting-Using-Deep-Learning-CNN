@@ -1,0 +1,44 @@
+data:
+  batch_size: 2
+  max_people: 20
+  max_train_samples: 20
+  max_val_samples: 5
+  num_workers: 0
+  part: A
+  root_dir: ./data/shanghaitech
+experiment:
+  name: csrnet_training
+  output_dir: ./experiments
+logging:
+  print_freq: 1
+model:
+  backend_channels: 512
+  backend_dilations:
+  - 2
+  - 2
+  - 2
+  - 2
+  pretrained: false
+  use_batchnorm: false
+training:
+  device: cpu
+  grad_clip: 1.0
+  loss:
+  - reduction: mean
+    type: euclidean
+    weight: 1.0
+  - reduction: mean
+    scale: 10.0
+    type: count
+    weight: 0.5
+  optimizer:
+    phase1_lr: 0.0001
+    phase2_lr: 1.0e-05
+    weight_decay: 0.0001
+  phase1_epochs: 3
+  phase2_epochs: 2
+  scheduler:
+    gamma: 0.5
+    step_size: 5
+    type: step
+  seed: 42
